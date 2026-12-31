@@ -1,5 +1,8 @@
 """Explicit bounded camera controls, no state or automatic activation."""
 import asyncio
+import logging
+
+_LOGGER = logging.getLogger(__name__)
 
 from .protocol import Client, ProtocolError
 
@@ -19,10 +22,14 @@ async def pulse(client, method, start, stop, duration, object_id=None, stop_meth
     # Always send stop even when the start response was lost.
     try:
         await checked(client, method, start, object_id)
+        if duration == 30:
+            _LOGGER.warning("Siren diagnostic: ON acknowledged; waiting 30s")
         await asyncio.sleep(duration)
     finally:
         try:
             await checked(client, stop_method or method, stop, object_id)
+            if duration == 30:
+                _LOGGER.warning("Siren diagnostic: OFF acknowledged")
         except Exception:
             raise ProtocolError("Stop not acknowledged; use Imou Life to stop manually") from None
 
@@ -49,7 +56,9 @@ async def perform(runtime, action, host, password):
             elif action == "siren_off":
                 await checked(client, "CoaxialControlIO.control", coax_params(2, False))
             elif action == "siren_pulse":
+                _LOGGER.warning("Siren diagnostic: sending OFF preflight")
                 await checked(client, "CoaxialControlIO.control", coax_params(2, False))
+                _LOGGER.warning("Siren diagnostic: OFF preflight acknowledged; sending ON")
                 await pulse(client, "CoaxialControlIO.control", coax_params(2, True),
                             coax_params(2, False), 30)
             elif action in ("Left", "Right", "Up", "Down"):
