@@ -28,6 +28,14 @@ async def pulse(client, method, start, stop, duration, object_id=None, stop_meth
 
 
 async def perform(runtime, action, host, password):
+    if action == "siren_off":
+        client = Client(host, password)
+        try:
+            await client.connect()
+            await checked(client, "CoaxialControlIO.control", coax_params(2, False))
+        finally:
+            await client.close(graceful=True)
+        return
     if runtime.control_lock.locked():
         raise ProtocolError("Another control is in progress; wait and try again")
     async with runtime.control_lock:
@@ -41,8 +49,9 @@ async def perform(runtime, action, host, password):
             elif action == "siren_off":
                 await checked(client, "CoaxialControlIO.control", coax_params(2, False))
             elif action == "siren_pulse":
+                await checked(client, "CoaxialControlIO.control", coax_params(2, False))
                 await pulse(client, "CoaxialControlIO.control", coax_params(2, True),
-                            coax_params(2, False), 1.5)
+                            coax_params(2, False), 30)
             elif action in ("Left", "Right", "Up", "Down"):
                 r = await client.rpc("ptz.factory.instance", {"channel": 0}, timeout=3)
                 handle = r.get("result")
