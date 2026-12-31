@@ -21,6 +21,7 @@ class LensCamera(Camera):
         super().__init__()
         self.entry = entry
         self.channel = channel
+        self.lens = lens
         self._attr_name = "PT lens" if lens == "pt" else "Fixed lens"
         self._attr_unique_id = f"{entry.entry_id}_camera_{lens}"
         self._attr_device_info = DeviceInfo(
@@ -35,4 +36,6 @@ class LensCamera(Camera):
     async def stream_source(self):
         host = self.entry.data[CONF_HOST]
         password = quote(self.entry.data[CONF_PASSWORD], safe="")
-        return f"rtsp://admin:{password}@{host}:554/cam/realmonitor?channel={self.channel}&subtype=1"
+        quality = self.entry.options.get(f"{self.lens}_stream", "sub")
+        subtype = 0 if quality == "main" else 1
+        return f"rtsp://admin:{password}@{host}:554/cam/realmonitor?channel={self.channel}&subtype={subtype}"
