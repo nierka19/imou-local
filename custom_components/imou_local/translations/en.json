@@ -18,5 +18,17 @@
     "abort": {
       "already_configured": "This camera is already configured."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Video streams",
+        "description": "Select main (higher resolution) or sub (lower bandwidth) for each lens.",
+        "data": {
+          "pt_stream": "PT lens stream",
+          "fixed_stream": "Fixed lens stream"
+        }
+      }
+    }
   }
 }
