@@ -2,7 +2,7 @@
 import ipaddress
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow
+from homeassistant.config_entries import ConfigFlow, OptionsFlow
 from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.helpers import selector
 
@@ -14,6 +14,10 @@ NETWORKS = tuple(ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12"
 
 class ImouConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    def async_get_options_flow(config_entry):
+        return ImouOptionsFlow()
 
     async def async_step_user(self, user_input=None):
         errors = {}
@@ -49,3 +53,17 @@ class ImouConfigFlow(ConfigFlow, domain=DOMAIN):
                     selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
             }), errors=errors)
 
+
+
+class ImouOptionsFlow(OptionsFlow):
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            return self.async_create_entry(title="", data=user_input)
+        options = self.config_entry.options
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required("pt_stream", default=options.get("pt_stream", "sub")): vol.In(["main", "sub"]),
+                vol.Required("fixed_stream", default=options.get("fixed_stream", "sub")): vol.In(["main", "sub"]),
+            }),
+        )
