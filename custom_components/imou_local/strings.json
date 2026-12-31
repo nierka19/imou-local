@@ -1,7 +1,34 @@
 {
   "config": {
-    "step": {"user":{"title":"Imou Local","description":"Enter the camera's local admin password, not your Imou Life account password. The camera must be on the local network.","data":{"host":"Camera IPv4 address","password":"Local admin password"}}},
-    "error":{"invalid_host":"Enter a private local IPv4 address.","invalid_auth":"The camera rejected the local password.","cannot_connect":"Could not connect or subscribe to the camera event API."},
-    "abort":{"already_configured":"This camera is already configured."}
+    "step": {
+      "user": {
+        "title": "Imou Local",
+        "description": "Enter the camera's local admin password, not your Imou Life account password. The camera must be on the local network.",
+        "data": {
+          "host": "Camera IPv4 address",
+          "password": "Local admin password"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a private local IPv4 address.",
+      "invalid_auth": "The camera rejected the local password.",
+      "cannot_connect": "Could not connect or subscribe to the camera event API."
+    },
+    "abort": {
+      "already_configured": "This camera is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Video streams",
+        "description": "Select main (higher resolution) or sub (lower bandwidth) for each lens.",
+        "data": {
+          "pt_stream": "PT lens stream",
+          "fixed_stream": "Fixed lens stream"
+        }
+      }
+    }
   }
 }
