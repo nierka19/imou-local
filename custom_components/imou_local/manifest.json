@@ -1,7 +1,7 @@
 {
   "domain": "imou_local",
   "name": "Imou Local",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "config_flow": true,
   "integration_type": "device",
   "iot_class": "local_push",
