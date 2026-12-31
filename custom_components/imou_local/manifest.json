@@ -1,0 +1,17 @@
+{
+  "domain": "imou_local",
+  "name": "Imou Local",
+  "version": "0.2.0",
+  "config_flow": true,
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": [],
+  "codeowners": [
+    "@nierka19"
+  ],
+  "dependencies": [
+    "stream"
+  ],
+  "documentation": "https://github.com/nierka19/imou-local",
+  "issue_tracker": "https://github.com/nierka19/imou-local/issues"
+}
