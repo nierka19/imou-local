@@ -11,7 +11,7 @@ from .protocol import ProtocolError
 ACTIONS = (
     ("led_on", "Spotlight on", "mdi:lightbulb-on"),
     ("led_off", "Spotlight off", "mdi:lightbulb-off"),
-    ("siren_pulse", "Siren test (1.5 s)", "mdi:bullhorn"),
+    ("siren_pulse", "Siren ON for 30s", "mdi:bullhorn"),
     ("siren_off", "Siren stop", "mdi:bullhorn-outline"),
     ("Left", "PTZ left", "mdi:arrow-left"),
     ("Right", "PTZ right", "mdi:arrow-right"),
